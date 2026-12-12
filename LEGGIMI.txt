@@ -1,0 +1,23 @@
+LE MIE ORE — PACCHETTO PWA
+
+CONTENUTO
+- index.html: applicazione
+- manifest.webmanifest: nome, icone e impostazioni installazione
+- sw.js: cache offline
+- icons/: icone per iPhone e altri dispositivi
+
+PUBBLICAZIONE GRATUITA
+Carica TUTTI questi file e la cartella icons su un hosting statico HTTPS
+(ad esempio GitHub Pages). Non basta caricare soltanto index.html.
+
+INSTALLAZIONE SU IPHONE
+1. Apri l'indirizzo HTTPS pubblicato in Safari.
+2. Tocca Condividi.
+3. Scegli "Aggiungi alla schermata Home".
+4. Conferma con "Aggiungi".
+
+DATI E PRIVACY
+Le registrazioni sono salvate nel localStorage del browser/dispositivo.
+Non vengono inviate a GitHub Pages né sincronizzate automaticamente con ChatGPT.
+Usa il pulsante Esporta nell'app per creare una copia JSON dei dati.
+Conserva il backup: cancellare i dati di Safari o il sito può eliminare le registrazioni.
