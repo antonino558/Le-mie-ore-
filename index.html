@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f5f7">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Le mie ore</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--text:#17191d;--muted:#707782;--line:#e6e8ec;--soft:#f0f2f5;--green:#16834b;--greenbg:#e5f5ec;--yellow:#946200;--yellowbg:#fff2ce;--red:#c43d3d;--redbg:#fde9e8;--accent:#2563eb;--shadow:0 12px 35px rgba(0,0,0,.12)}
@@ -14,21 +16,17 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
 .week{margin:17px 0 8px}.weekhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650;padding:0 4px 8px}.weekhead strong{color:var(--text);font-size:12px}.day{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:7px 0;min-height:67px;width:100%;text-align:left}.day:active{transform:scale(.995)}.datebox{width:45px;flex:none;position:relative}.dow{font-size:11px;color:var(--muted);text-transform:capitalize}.date{font-size:19px;font-weight:750}.todaydot{display:inline-block;width:6px;height:6px;background:#e34848;border-radius:50%;vertical-align:middle;margin-left:4px}.daymain{min-width:0;flex:1}.state{display:inline-flex;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px;margin-bottom:3px}.work{color:var(--green);background:var(--greenbg)}.free{color:var(--yellow);background:var(--yellowbg)}.home{color:var(--red);background:var(--redbg)}.note{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hours{font-weight:750;font-size:15px;white-space:nowrap}.empty{color:var(--muted);text-align:center;padding:35px 10px;font-size:14px}
 .overlay{position:fixed;inset:0;background:#0007;z-index:10;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.sheet{background:var(--card);width:min(100%,620px);max-height:calc(100dvh - env(safe-area-inset-top) - 8px);border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom);box-shadow:var(--shadow)}.handle{width:38px;height:4px;border-radius:8px;background:var(--muted);opacity:.45;margin:10px auto 5px;flex:none}.sheethead{padding:8px 19px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex:none}.sheethead h2{margin:0;font-size:19px}.sheetbody{overflow:auto;padding:14px 17px 22px;overscroll-behavior:contain}.shift{border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px}.shifthead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.shifthead h3{margin:0;font-size:15px}.shiftgrid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:8px}.control label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}.control input,.control select,.noteinput{width:100%;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 8px}.control input:disabled{opacity:.35}.pausebox{display:flex;align-items:end;gap:9px;margin:4px 0 12px}.pausebox .control{width:125px}.calc{margin-left:auto;text-align:right}.calc small{display:block;color:var(--muted);font-size:11px}.calc strong{font-size:19px}.totalbar{background:var(--soft);padding:12px 14px;border-radius:13px;display:flex;justify-content:space-between;font-weight:700;margin:12px 0}.stickyactions{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);flex:none}.stickyactions button{flex:1;border:0;border-radius:13px;padding:13px;font-weight:700}.delete{background:var(--redbg);color:var(--red)}.save{background:var(--accent);color:white}.noteinput{min-height:44px}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:24px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;z-index:30;display:none}
 @media(max-width:390px){.app{padding-left:11px;padding-right:11px}.monthnav{gap:7px}.monthnav h1{min-width:145px;font-size:21px}.tools .smallbtn{padding:8px}.shiftgrid{grid-template-columns:1fr 1fr}.shiftgrid .control:last-child{grid-column:1/-1}.stat{padding:10px 7px}.stat .k{font-size:10px}}
+
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px 0 12px}.insight,.chartbox{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px}.insight span{display:block;color:var(--muted);font-size:11px}.insight strong{display:block;font-size:18px;margin-top:5px}.chartbox{margin:0 0 18px}.charttitle{font-size:13px;font-weight:700;margin-bottom:12px}.chart{display:flex;align-items:end;gap:8px;min-height:108px}.baritem{flex:1;min-width:0;text-align:center}.bartrack{height:76px;display:flex;align-items:end;background:var(--soft);border-radius:7px 7px 3px 3px;overflow:hidden}.barfill{width:100%;background:var(--accent);border-radius:7px 7px 0 0;min-height:2px}.barvalue{font-size:10px;color:var(--muted);margin:4px 0 2px}.barlabel{font-size:10px;color:var(--muted);white-space:nowrap}.tools{flex-wrap:wrap;justify-content:flex-end}.smallbtn{white-space:nowrap}
+@media print{body{background:#fff!important;color:#111!important}.app{max-width:none;padding:0}.top .tools,.top .monthnav button,.foot,.overlay,.toast{display:none!important}.monthfields,.stat,.insight,.chartbox,.day{background:#fff!important;box-shadow:none!important;border-color:#ddd!important;break-inside:avoid}.monthfields{margin-top:12px}.day{min-height:0;padding:7px;margin:4px 0}.week{break-inside:avoid}.state{border:1px solid #aaa;color:#111!important;background:#fff!important}.rate{color:#333}.stats{grid-template-columns:repeat(4,1fr)}.insights{grid-template-columns:1fr 1fr}}
+
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#f4f5f7">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Le mie ore">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-
 </head>
 <body>
 <div class="app">
  <div class="top">
   <div class="monthnav"><button class="iconbtn" id="prev" aria-label="Mese precedente">‹</button><h1 id="monthTitle"></h1><button class="iconbtn" id="next" aria-label="Mese successivo">›</button></div>
-  <div class="tools"><button class="smallbtn" id="export">Esporta</button><button class="smallbtn" id="importBtn">Importa</button><input id="importFile" type="file" accept="application/json" hidden></div>
+  <div class="tools"><button class="smallbtn" id="export">Backup</button><button class="smallbtn" id="csvExport">CSV</button><button class="smallbtn" id="pdfExport">PDF</button><button class="smallbtn" id="importBtn">Importa</button><input id="importFile" type="file" accept="application/json" hidden></div>
  </div>
  <div class="monthfields">
   <div class="field"><label for="hotel">Posto di lavoro</label><input id="hotel" placeholder="Nome del posto" autocomplete="organization"></div>
@@ -41,6 +39,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.a
   <div class="stat"><div class="v" id="freed">0</div><div class="k">Giorni liberi</div></div>
   <div class="stat"><div class="v" id="homed">0</div><div class="k">Giorni a casa</div></div>
  </div>
+ <section class="insights" aria-label="Riepilogo del mese">
+  <div class="insight"><span>Media ore / giorno lavorato</span><strong id="avgHours">0,00 h</strong></div>
+  <div class="insight"><span>Media netto / giorno lavorato</span><strong id="avgNetDay">0,00 €</strong></div>
+ </section>
+ <section class="chartbox"><div class="charttitle">Ore lavorate per settimana</div><div id="weeklyChart" class="chart" aria-label="Grafico ore settimanali"></div></section>
  <div id="days"></div>
  <div class="foot">I dati sono salvati in questo browser su questo dispositivo. Usa Esporta per conservarne una copia.</div>
 </div>
@@ -101,6 +104,8 @@ function render(){
  for(let d=1;d<=n;d++){const r=records[`${monthKey()}-${pad(d)}`];if(!r)continue;total+=Number(r.ore)||0;const st=state(r);if(st==='libero')freed+=1;else if(st==='casa')homed+=1;else{worked+=1;if(r.c1==='libero'||r.c2==='libero')freed+=.5;if(r.c1==='casa'||r.c2==='casa')homed+=.5}}
  $('totalHours').textContent=fmt(total);$('worked').textContent=fmt(worked);$('freed').textContent=fmt(freed);$('homed').textContent=fmt(homed);
  const net=Number(md.netto)||0;$('rate').textContent=`Netto ${fmt(net)} € · ${fmt(total?net/total:0)} €/ora`;
+ $('avgHours').textContent=fmt(worked?total/worked:0)+' h';$('avgNetDay').textContent=fmt(worked?net/worked:0)+' €';
+ renderWeeklyChart();
  const first=new Date(month.getFullYear(),month.getMonth(),1),last=new Date(month.getFullYear(),month.getMonth(),n);
  let monday=new Date(first);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));let html='';
  while(monday<=last){let sunday=new Date(monday);sunday.setDate(sunday.getDate()+6);let lo=new Date(Math.max(monday,first)),hi=new Date(Math.min(sunday,last));let wh=0,wf=0;for(let d=new Date(lo);d<=hi;d.setDate(d.getDate()+1)){const r=records[iso(d)];if(r){wh+=Number(r.ore)||0;const st=state(r);if(st==='libero')wf++;else if(st==='lavoro'&&(r.c1==='libero'||r.c2==='libero'))wf+=.5}}
@@ -109,6 +114,13 @@ function render(){
  for(let d=new Date(lo);d<=hi;d.setDate(d.getDate()+1)){const key=iso(d),r=records[key],today=key===iso(new Date());let st=r?state(r):'—',label=st==='lavoro'?'Lavoro':st==='libero'?'Libero':st==='casa'?'A casa':'—';let cls=st==='lavoro'?'work':st==='libero'?'free':st==='casa'?'home':'';let note=r?.nota||((r?.c1==='libero'?'mattina libera':r?.c1==='casa'?'mattina a casa':'')+(r?.c1&&r?.c2?' · ':'')+(r?.c2==='libero'?'sera libera':r?.c2==='casa'?'sera a casa':''));html+=`<button class="day" data-date="${key}"><div class="datebox"><div class="dow">${new Intl.DateTimeFormat('it-IT',{weekday:'short'}).format(d)}</div><div class="date">${d.getDate()}${today?'<i class="todaydot"></i>':''}</div></div><div class="daymain"><span class="state ${cls}">${label}</span>${note?`<div class="note">${esc(note)}</div>`:''}</div><div class="hours">${r?fmt(r.ore)+' h':'—'}</div></button>`}
  html+='</section>';monday.setDate(monday.getDate()+7)}
  $('days').innerHTML=html||'<div class="empty">Nessun giorno in questo mese.</div>';
+}
+function renderWeeklyChart(){
+ const host=$('weeklyChart');if(!host)return;host.textContent='';
+ const y=month.getFullYear(),m=month.getMonth(),n=daysIn(y,m),first=new Date(y,m,1),last=new Date(y,m,n);
+ let monday=new Date(first);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const weeks=[];
+ while(monday<=last){const sunday=new Date(monday);sunday.setDate(sunday.getDate()+6);const lo=new Date(Math.max(monday,first)),hi=new Date(Math.min(sunday,last));let total=0;for(let d=new Date(lo);d<=hi;d.setDate(d.getDate()+1)){const r=records[iso(d)];if(r)total+=Number(r.ore)||0}weeks.push({label:`${lo.getDate()}–${hi.getDate()}`,total});monday.setDate(monday.getDate()+7)}
+ const max=Math.max(1,...weeks.map(w=>w.total));weeks.forEach(w=>{const item=document.createElement('div');item.className='baritem';const value=document.createElement('div');value.className='barvalue';value.textContent=fmt(w.total).replace(',00','');const track=document.createElement('div');track.className='bartrack';const fill=document.createElement('div');fill.className='barfill';fill.style.height=(w.total?Math.max(4,w.total/max*100):0)+'%';track.appendChild(fill);const label=document.createElement('div');label.className='barlabel';label.textContent=w.label;item.append(value,track,label);host.appendChild(item)})
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getDraft(){return {data:editing,stato:'lavoro',a1:'08:00',b1:'13:00',a2:'18:30',b2:'22:30',pa:'30',c1:'',c2:'',ore:0,nota:''}}
@@ -119,6 +131,7 @@ function calc(){const r=readDraft();let m=r.c1?0:timeHours(r.a1,r.b1,r.pa),e=r.c
 function closeSheet(){ $('overlay').classList.remove('show');editing=null;draft=null}
 function persistMonth(){const k=monthKey();months[k]={mese:k,posto:$('hotel').value,netto:$('netto').value};saveDB();render()}
 $('prev').onclick=()=>{month.setMonth(month.getMonth()-1);render()};$('next').onclick=()=>{month.setMonth(month.getMonth()+1);render()};
+let touchStart=null;$('days').addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});$('days').addEventListener('touchend',e=>{if(!touchStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){month.setMonth(month.getMonth()+(dx<0?1:-1));render()}},{passive:true});
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(!b)return; if(document.activeElement===$('hotel')||document.activeElement===$('netto')){document.activeElement.blur();persistMonth();return}openDay(b.dataset.date)});
 ['hotel','netto'].forEach(id=>{$(id).addEventListener('change',persistMonth);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(id).blur();persistMonth()}})});
 ['a1','b1','a2','b2','pa'].forEach(id=>$(id).addEventListener('input',calc));
@@ -127,19 +140,14 @@ $('c2').addEventListener('change',()=>{if(!$('c2').value){$('a2').value='18:30';
 $('close').onclick=closeSheet;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSheet()});
 $('save').onclick=()=>{let r=readDraft();r.stato=state(r);r.ore=Number(hours(r).toFixed(2));records[editing]=r;saveDB();closeSheet();render();toast('Giorno salvato')};
 $('delete').onclick=()=>{if(editing){delete records[editing];saveDB();closeSheet();render();toast('Giorno eliminato')}};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,days:records,months},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-ore-lavoro.json';a.click();URL.revokeObjectURL(url)};
+function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$('export').onclick=()=>{downloadFile('backup-ore-lavoro.json',JSON.stringify({app:'Le mie ore',version:2,days:records,months},null,2),'application/json');toast('Backup pronto')};
+$('csvExport').onclick=()=>{const rows=[['Data','Posto di lavoro','Mattina inizio','Mattina fine','Pausa minuti','Stato mattina','Sera inizio','Sera fine','Stato sera','Ore totali','Nota','Netto mese']];const keys=Object.keys(records).sort();keys.forEach(k=>{const r=records[k],mk=k.slice(0,7),md=months[mk]||{};rows.push([k,md.posto||'',r.a1||'',r.b1||'',r.pa??'',r.c1||'Lavoro',r.a2||'',r.b2||'',r.c2||'Lavoro',Number(r.ore||0).toFixed(2),r.nota||'',md.netto??''])});const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');downloadFile('riepilogo-ore-lavoro.csv',csv,'text/csv;charset=utf-8');toast('CSV pronto')};
+$('pdfExport').onclick=()=>{window.print()};
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.days||!data.months)throw Error();records={...records,...data.days};months={...months,...data.months};saveDB();render();toast('Backup importato')}catch(err){toast('File non valido')}e.target.value=''};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const backup=JSON.parse(await f.text());if(!backup||typeof backup.days!=='object'||typeof backup.months!=='object')throw Error('invalid');if(!confirm('Importare questo backup? I dati con la stessa data verranno sostituiti, gli altri resteranno.'))return;records={...records,...backup.days};months={...months,...backup.months};saveDB();render();toast('Backup importato')}catch(err){toast('File non valido')}finally{e.target.value=''}};
 render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script>
-
-<script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
-</script>
-
 </body></html>
